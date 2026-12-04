@@ -22,7 +22,7 @@ object Main extends App {
     val inputStream = clientSocket.getInputStream()
     val outputStream = clientSocket.getOutputStream()
     inputStream.read()
-    val bytes = Array[Byte](1, 2, 3, 4, 5, 6, 7, 8)
+    val bytes = Array[Byte](1, 2, 3, 4, 0, 0, 0, 7)
     for (i <- 0 to 1) {
       outputStream.write(bytes, i*4, 4)
     }
