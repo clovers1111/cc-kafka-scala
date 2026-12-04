@@ -12,12 +12,12 @@ object Main extends App {
     System.err.println("Logs from your program will appear here!")
 
     // TODO: Uncomment the code below to pass the first stage
-    // val serverSocket = new ServerSocket(port)
+    val serverSocket = new ServerSocket(port)
     // // Since the tester restarts your program quite often, setting SO_REUSEADDR
     // // ensures that we don't run into 'Address already in use' errors
-    // serverSocket.setReuseAddress(true)
+    serverSocket.setReuseAddress(true)
     // // Wait for connection from client.
-    // clientSocket = serverSocket.accept()
+    clientSocket = serverSocket.accept()
   } catch {
     case e: IOException => System.out.println("IOException: " + e.getMessage)
   } finally {
