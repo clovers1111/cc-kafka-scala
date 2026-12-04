@@ -18,6 +18,15 @@ object Main extends App {
     serverSocket.setReuseAddress(true)
     // // Wait for connection from client.
     clientSocket = serverSocket.accept()
+    //
+    val inputStream = clientSocket.getInputStream()
+    val outputStream = clientSocket.getOutputStream()
+    inputStream.read()
+    val bytes = Array[Byte](1, 2, 3, 4, 5, 6, 7, 8)
+    for (i <- 0 to 1) {
+      outputStream.write(bytes, i*4, 4)
+    }
+
   } catch {
     case e: IOException => System.out.println("IOException: " + e.getMessage)
   } finally {
@@ -30,3 +39,5 @@ object Main extends App {
     }
   }
 }
+
+
